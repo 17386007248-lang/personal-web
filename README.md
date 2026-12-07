@@ -1,6 +1,6 @@
 # 雷子恒的个人网站
 
-中文个人作品集，保留CampusMind校园智能知识库介绍，新增两个可操作的前端项目。
+中文个人作品集，保留CampusMind校园智能知识库介绍，收录五个可操作的前端学习工具。
 
 ## 项目
 
@@ -9,6 +9,9 @@
 | CampusMind | 校园文档知识库，独立仓库中的已有项目 | [源码](https://github.com/17386007248-lang/CampusMind) |
 | Matrix Lab | 2×2/3×3运算、求逆过程、二维变换图 | [演示](projects/matrix-lab/index.html) · [说明](projects/matrix-lab/README.md) |
 | Sort Lab | 冒泡/插入/选择排序、单步、暂停、调速、计数 | [演示](projects/sorting-lab/index.html) · [说明](projects/sorting-lab/README.md) |
+| Discrete Math | 命题真值表、公式分类、关系性质判断 | [页面](projects/discrete-math/index.html) · [说明](projects/discrete-math/README.md) |
+| Pendulum Lab | 周期换算、线性拟合、重力加速度、CSV 导出 | [页面](projects/pendulum-lab/index.html) · [说明](projects/pendulum-lab/README.md) |
+| Study Planner | 课程任务、日期筛选、本地保存、JSON 备份 | [页面](projects/study-planner/index.html) · [说明](projects/study-planner/README.md) |
 
 ## 运行
 
@@ -33,12 +36,16 @@ npm test
 ## 文件结构
 
 ```text
-index.html                   个人介绍与三个项目入口
+index.html                   个人介绍与六个项目入口
 style.css                    首页样式
 projects/labs.css            实验室共用样式
 projects/matrix-lab/          矩阵页面、计算核心及说明
 projects/sorting-lab/         排序页面、算法核心及说明
-tests/labs.test.js            核心功能测试
+projects/discrete-math/       离散数学工具箱
+projects/pendulum-lab/        单摆实验分析
+projects/study-planner/       学习任务管理器
+projects/shared.css          新增学习工具的共用样式
+tests/                       五个工具的核心功能测试
 docs/ASSESSMENT.md            演示顺序、实现讲解与功能边界
 ```
 
@@ -49,3 +56,9 @@ docs/ASSESSMENT.md            演示顺序、实现讲解与功能边界
 ## 部署
 
 可部署到GitHub Pages等静态托管服务。将代码提交到GitHub不代表已启用Pages；本仓库不假定存在公开演示地址。仓库如启用Pages，选择main分支根目录即可。
+
+## 2026-12-07 更新
+
+在原有矩阵与排序实验室基础上，增加离散数学、单摆实验和学习任务三个项目，并补充核心逻辑测试。五个前端工具均不需要后端服务，输入数据只在浏览器内处理。学习任务按浏览器保存，清除网站数据前请导出备份。
+
+单摆页面提供的是模拟演示数据，摆角修正采用近似公式，适合课堂数据处理练习；详见该项目说明。
