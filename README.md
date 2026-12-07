@@ -2,6 +2,10 @@
 
 中文个人作品集，保留CampusMind校园智能知识库介绍，收录五个可操作的前端学习工具。
 
+[打开在线作品集](https://17386007248-lang.github.io/personal-web/)
+
+新增工具可直接使用：[离散数学](https://17386007248-lang.github.io/personal-web/projects/discrete-math/index.html) · [单摆实验](https://17386007248-lang.github.io/personal-web/projects/pendulum-lab/index.html) · [学习任务](https://17386007248-lang.github.io/personal-web/projects/study-planner/index.html)。
+
 ## 项目
 
 | 项目 | 功能 | 入口 |
@@ -11,7 +15,7 @@
 | Sort Lab | 冒泡/插入/选择排序、单步、暂停、调速、计数 | [演示](projects/sorting-lab/index.html) · [说明](projects/sorting-lab/README.md) |
 | Discrete Math | 命题真值表、公式分类、关系性质判断 | [页面](projects/discrete-math/index.html) · [说明](projects/discrete-math/README.md) |
 | Pendulum Lab | 周期换算、线性拟合、重力加速度、CSV 导出 | [页面](projects/pendulum-lab/index.html) · [说明](projects/pendulum-lab/README.md) |
-| Study Planner | 课程任务、日期筛选、本地保存、JSON 备份 | [页面](projects/study-planner/index.html) · [说明](projects/study-planner/README.md) |
+| Study Planner | 课程任务、截止日期、本地保存、JSON 备份 | [页面](projects/study-planner/index.html) · [说明](projects/study-planner/README.md) |
 
 ## 运行
 
@@ -21,7 +25,7 @@ HTML、CSS、原生JavaScript，无框架、无第三方运行依赖。在根目
 python3 -m http.server 8000
 ```
 
-访问 http://localhost:8000。新增实验室使用ES模块，请通过HTTP打开，直接双击HTML可能被浏览器的模块安全策略阻止。
+访问 [http://localhost:8000](http://localhost:8000)。新增实验室使用ES模块，请通过HTTP打开，直接双击HTML可能被浏览器的模块安全策略阻止。
 
 ## 测试
 
@@ -55,7 +59,7 @@ docs/ASSESSMENT.md            演示顺序、实现讲解与功能边界
 
 ## 部署
 
-可部署到GitHub Pages等静态托管服务。将代码提交到GitHub不代表已启用Pages；本仓库不假定存在公开演示地址。仓库如启用Pages，选择main分支根目录即可。
+本仓库通过 GitHub Pages 从 main 分支根目录发布；2026-12-07 已验证新项目上线。后续修改提交后，请等待 Actions 中的 pages build and deployment 完成，再查看网页。
 
 ## 2026-12-07 更新
 
