@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {truthTable,relationProperties} from '../projects/discrete-math/core.js';
+test('De Morgan and modus ponens are tautologies',()=>{for(const f of ['!(P & Q) <-> (!P | !Q)','(P -> Q) & P -> Q','¬(P∧Q)↔(¬P∨¬Q)'])assert.equal(truthTable(f).classification,'永真式');});
+test('truth table distinguishes contradiction and contingent formulas',()=>{assert.equal(truthTable('P & !P').classification,'矛盾式');assert.equal(truthTable('P -> Q').classification,'可满足的非永真式');assert.deepEqual(truthTable('P -> Q').rows.map(r=>r.result),[true,true,false,true]);});
+test('precedence and right associative implication',()=>{assert.equal(truthTable('P -> Q -> P').classification,'永真式');assert.equal(truthTable('P | Q & !Q').classification,'可满足的非永真式');assert.equal(truthTable('1').classification,'永真式');});
+test('invalid syntax and injected code never execute',()=>{for(const f of ['P && Q','(P -> Q','P Q','P;alert(1)','P | Q | R | S | T | U | V'])assert.throws(()=>truthTable(f));});
+test('identity is both an equivalence and a partial order',()=>{const r=relationProperties('1,2','1,1\n2,2');assert.ok(r.equivalence);assert.ok(r.partialOrder);});
+test('less-or-equal relation is a partial order but not symmetric',()=>{const r=relationProperties('1,2,3','1,1\n2,2\n3,3\n1,2\n2,3\n1,3');assert.ok(r.partialOrder);assert.equal(r.symmetric,false);});
+test('transitivity counterexample, empty relation and unknown elements',()=>{assert.equal(relationProperties('1,2,3','1,2\n2,3').transitive,false);const r=relationProperties('1,2','');assert.ok(r.transitive);assert.ok(r.symmetric);assert.equal(r.reflexive,false);assert.throws(()=>relationProperties('1,2','1,3'));});
